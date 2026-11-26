@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #f6f1e9;
+  --color-paper-2: #efe7da;
+  --color-ink: #1b1815;
+  --color-ink-2: #2a2520;
+  --color-muted: #6f655b;
+  --color-line: #e2d7c7;
+  --color-brass: #b07d2c;
+  --color-brass-dark: #8a5f1b;
+  --color-blood: #8c2f27;
+  --color-sage: #3f6b4f;
+
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-fraunces);
+
+  --animate-rise: rise 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+::selection {
+  background: var(--color-brass);
+  color: white;
+}
+
+/* Diagonal barber-pole stripe used as a decorative accent. */
+.pole {
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--color-blood) 0 12px,
+    var(--color-paper) 12px 24px,
+    var(--color-ink) 24px 36px,
+    var(--color-paper) 36px 48px
+  );
+}
+
+.grain {
+  background-image: radial-gradient(rgb(255 255 255 / 0.06) 1px, transparent 1px);
+  background-size: 3px 3px;
+}
+
+@utility btn {
+  @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition
+    focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass
+    disabled:cursor-not-allowed disabled:opacity-50;
+}
+@utility btn-primary {
+  @apply btn bg-ink text-paper hover:bg-ink-2;
+}
+@utility btn-brass {
+  @apply btn bg-brass text-white hover:bg-brass-dark;
+}
+@utility btn-ghost {
+  @apply btn border border-line bg-white/60 text-ink hover:border-ink/30 hover:bg-white;
+}
+@utility input {
+  @apply w-full rounded-xl border border-line bg-white px-3.5 py-2.5 text-sm text-ink
+    placeholder:text-muted/70 transition outline-none
+    focus:border-brass focus:ring-4 focus:ring-brass/15;
+}
+@utility label {
+  @apply mb-1.5 block text-xs font-semibold tracking-wide text-muted uppercase;
+}
+@utility card {
+  @apply rounded-2xl border border-line bg-white/70;
+}
+@utility eyebrow {
+  @apply text-xs font-semibold tracking-[0.2em] text-brass uppercase;
+}
